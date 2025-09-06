@@ -126,8 +126,16 @@ class TREE {
   // }
 
 
-  levelOrderForEach(cb) {
-    
+  levelOrderForEach(cb, currentNode = this.root) {
+    const que = new QUE;
+    que.enque(currentNode);
+    while (que.front) {
+      const currentNode = que.deque();
+      cb(currentNode);
+      if (currentNode?.left) que.enque(currentNode.left);
+      if (currentNode?.right) que.enque(currentNode.right);
+    }
+
   }
 
   #sortArray(array) {
@@ -156,22 +164,31 @@ class QUE {
       this.prev = null;
     }
   }
-  front;
-  back;
+  front = null;
+  back = null;
   enque(value) {
     const newNode = new QUE.NODE(value);
     if (this.front === null) {
       this.front = newNode;
       this.back = newNode;
+      return
     }
     newNode.next = this.back;//create a link from newnode to last node in the que.
     this.back.prev = newNode;//create a link from last node in the que to newnode. 
     this.back = newNode;//make newnode the last node of the que.
   }
   deque() {
-    if (this.front === null) return;
-    if(this.front===this.back)this.front=this.back=null;
-    this.front=this.front.prev;//make the frontpointer to previous node or null if nothing behind.
-    this.front.next=null;//remove the first node in the que.
+    if (this.front === null) return "nothing in que";
+    const temp = this.front.value;
+    if (this.front === this.back) {
+      this.front = this.back = null;
+      return temp
+    }
+
+    this.front = this.front.prev;//make the frontpointer to previous node or null if nothing behind.
+    this.front.next = null;//remove the first node in the que.
+    return temp;
+
   }
 }
+
