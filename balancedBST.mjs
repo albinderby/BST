@@ -63,9 +63,9 @@ class TREE {
   _deletNode(value, pointer, removed) {
     if (pointer == null) return null;
     if (value < pointer.data) {
-      pointer.left = this._deletNode(value, pointer.left);
+      pointer.left = this._deletNode(value, pointer.left, removed);
     } else if (value > pointer.data) {
-      pointer.right = this._deletNode(value, pointer.data);
+      pointer.right = this._deletNode(value, pointer.right, removed);
     } else {
       removed.flag = true;
       if (pointer.right === null && pointer.left === null) {
@@ -73,16 +73,16 @@ class TREE {
       }
 
       if (pointer.left === null) {
-        return pointer = pointer.right;
+        return pointer.right;
       }
       if (pointer.right === null) {
-        return pointer = pointer.left;
+        return pointer.left;
       }
 
       //if the pointer have two children find the smallest number in right side ;
       const inorderSuccessor = this.#findInorderSuccessor(pointer);
       pointer.data = inorderSuccessor.data;
-      this._deletNode(inorderSuccessor.data, inorderSuccessor);
+      pointer.right = this._deletNode(inorderSuccessor.data, pointer.right, removed);
     }
   }
 
@@ -109,22 +109,26 @@ class TREE {
   }
 
   //this is a recursive way of solving the above same proble (finding a node )both are work.
-  findRec(value) {
+  // findRec(value) {
 
-    let currentNode = this.root;
-    return recursion(currentNode);
-    function recursion(currentNode) {
-      if(currentNode===null)return "value not found";
-      if (value < currentNode.value) {
-        return recursion(currentNode.left);
-      } else if (value > currentNode.value) {
-        return recursion(currentNode.right);
-      } else {
-        return currentNode;
-      }
-    }
+  //   let currentNode = this.root;
+  //   return recursion(currentNode);
+  //   function recursion(currentNode) {
+  //     if (currentNode === null) return "value not found";
+  //     if (value < currentNode.value) {
+  //       return recursion(currentNode.left);
+  //     } else if (value > currentNode.value) {
+  //       return recursion(currentNode.right);
+  //     } else {
+  //       return currentNode;
+  //     }
+  //   }
+  // }
+
+
+  levelOrderForEach(cb) {
+    
   }
-
 
   #sortArray(array) {
     return mergeSort(array);
@@ -141,3 +145,33 @@ class TREE {
 }
 
 
+
+
+class QUE {
+
+  static NODE = class {
+    constructor(value) {
+      this.value = value;
+      this.next = null;
+      this.prev = null;
+    }
+  }
+  front;
+  back;
+  enque(value) {
+    const newNode = new QUE.NODE(value);
+    if (this.front === null) {
+      this.front = newNode;
+      this.back = newNode;
+    }
+    newNode.next = this.back;//create a link from newnode to last node in the que.
+    this.back.prev = newNode;//create a link from last node in the que to newnode. 
+    this.back = newNode;//make newnode the last node of the que.
+  }
+  deque() {
+    if (this.front === null) return;
+    if(this.front===this.back)this.front=this.back=null;
+    this.front=this.front.prev;//make the frontpointer to previous node or null if nothing behind.
+    this.front.next=null;//remove the first node in the que.
+  }
+}
