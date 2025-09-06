@@ -127,6 +127,8 @@ class TREE {
 
 
   levelOrderForEach(cb, currentNode = this.root) {
+    if(!cb)throw new console.error('please provide a callback function');
+    
     const que = new QUE;
     que.enque(currentNode);
     while (que.front) {
@@ -137,6 +139,31 @@ class TREE {
     }
 
   }
+
+  inorderForEach(cb,currentNode=this.root){
+    if(typeof cb !=="function")throw new Error("pleas provid a valid function");
+    if(!currentNode)return;
+    this.inorderForEach(cb,currentNode.left);
+    cb(currentNode);
+    this.inorderForEach(cb,currentNode.right);
+  }
+
+  preorderForEach(cb,currentNode=this.root){
+    if(typeof cb !=="function")throw new Error("pleas provid a valid function");
+    if(!currentNode)return;
+    cb(currentNode);
+    this.preorderForEach(cb,currentNode.left);
+    this.preorderForEach(cb,currentNode.right);
+  }
+  postorderForEach(cb,currentNode=this.root){
+    if(typeof cb !=="function")throw new Error("pleas provid a valid function");
+    if(currentNode===null)return;
+    this.postorderForEach(cb,currentNode.left);
+    this.postorderForEach(cb,currentNode.right);
+    cb(currentNode);
+  }
+
+  
 
   #sortArray(array) {
     return mergeSort(array);
@@ -192,3 +219,19 @@ class QUE {
   }
 }
 
+const tree=new TREE([1, 7, 4,2, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+
+const prettyPrint = (node, prefix = '', isLeft = true) => {
+  if (node === null) {
+    return;
+  }
+  if (node.right !== null) {
+    prettyPrint(node.right, `${prefix}${isLeft ? '│   ' : '    '}`, false);
+  }
+  console.log(`${prefix}${isLeft ? '└── ' : '┌── '}${node.data}`);
+  if (node.left !== null) {
+    prettyPrint(node.left, `${prefix}${isLeft ? '    ' : '│   '}`, true);
+  }
+};
+prettyPrint(tree.root);
+tree.inorderForEach(node=>console.log(node.data));
