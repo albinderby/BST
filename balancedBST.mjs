@@ -185,8 +185,8 @@ class TREE {
 
   depth(value) {
     const depth = findDepth(value, this.root);
-    return depth === 0 ? depth : Boolean(depth) ? depth : null;
-    
+    return depth !== depth ? null : depth;//nan is the only value that is not equal to itself in javascript.
+
     function findDepth(value, currentNode) {
       if (currentNode === null) return NaN;
       if (value === currentNode.data) return 0;
@@ -194,7 +194,7 @@ class TREE {
         let depth = findDepth(value, currentNode.left);
         return ++depth;
       }
-      else  {
+      else {
         let depth = findDepth(value, currentNode.right);
         return ++depth;
       }
