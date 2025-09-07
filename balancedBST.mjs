@@ -178,8 +178,26 @@ class TREE {
       if (root.right !== null) {
         heightOfRightSubtree = findHeight(root.right);
       }
-      let maxHeight= Math.max(heightOfLeftSubtree, heightOfRightSubtree);
+      let maxHeight = Math.max(heightOfLeftSubtree, heightOfRightSubtree);
       return ++maxHeight;
+    }
+  }
+
+  depth(value) {
+    const depth = findDepth(value, this.root);
+    return depth === 0 ? depth : Boolean(depth) ? depth : null;
+    
+    function findDepth(value, currentNode) {
+      if (currentNode === null) return NaN;
+      if (value === currentNode.data) return 0;
+      if (value < currentNode.data) {
+        let depth = findDepth(value, currentNode.left);
+        return ++depth;
+      }
+      else  {
+        let depth = findDepth(value, currentNode.right);
+        return ++depth;
+      }
     }
   }
 
@@ -254,4 +272,5 @@ const prettyPrint = (node, prefix = '', isLeft = true) => {
 prettyPrint(tree.root);
 // tree.inorderForEach(node=>console.log(node.data))
 console.log(tree.height(23));
-
+console.log(tree.depth(7))
+// console.log(Boolean(1))
