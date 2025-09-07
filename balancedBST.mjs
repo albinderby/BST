@@ -166,23 +166,22 @@ class TREE {
   height(value) {
     const result = this.find(value);
     if (!result) return null;
-    return findHeight(result);
-    function findHeight(root) {
-      let heightOfLeftSubtree = 0;
-      let heightOfRightSubtree = 0;
-      if (root?.left === null && root?.right === null) return 0;
-      if (root.left !== null) {
-        heightOfLeftSubtree = findHeight(root.left);
+    return this.findHeight(result);
 
-      }
-      if (root.right !== null) {
-        heightOfRightSubtree = findHeight(root.right);
-      }
-      let maxHeight = Math.max(heightOfLeftSubtree, heightOfRightSubtree);
-      return ++maxHeight;
-    }
   }
-
+  findHeight(root) {
+    let heightOfLeftSubtree = 0;
+    let heightOfRightSubtree = 0;
+    if (root === null) return 0;
+    if (root.left === null && root.right === null) return 0;
+    if (root.left !== null) {
+      heightOfLeftSubtree = this.findHeight(root.left);
+    }
+    if (root.right !== null) {
+      heightOfRightSubtree = this.findHeight(root.right);
+    }
+    return 1 + Math.max(heightOfLeftSubtree, heightOfRightSubtree);
+  }
   depth(value) {
     const depth = findDepth(value, this.root);
     return depth !== depth ? null : depth;//nan is the only value that is not equal to itself in javascript.
@@ -199,6 +198,16 @@ class TREE {
         return ++depth;
       }
     }
+  }
+
+  isBalanced(currentNode = this.root) {
+    if (currentNode === null) return true;
+    if (currentNode.left === null && currentNode.right === null) return true;
+    const heightOfLeftSubtree = this.findHeight(currentNode.left);
+    const heightOfRightSubtree = this.findHeight(currentNode.right);
+    const diffrentBetweenLeftAndRightSubTree = Math.abs(heightOfLeftSubtree - heightOfRightSubtree);
+    if (diffrentBetweenLeftAndRightSubTree > 1) return false;
+    return this.isBalanced(currentNode.left) && this.isBalanced(currentNode.right)
   }
 
   #sortArray(array) {
@@ -273,4 +282,6 @@ prettyPrint(tree.root);
 // tree.inorderForEach(node=>console.log(node.data))
 console.log(tree.height(23));
 console.log(tree.depth(7))
+// console.log(tree.isBalanced());
+
 // console.log(Boolean(1))
